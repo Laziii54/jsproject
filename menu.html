@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Menu</title>
+    <link rel="stylesheet" href="menu-style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="9754c321cd6cdc740fca1821209a8e46.png">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light fixed-top mt-3"
+            style="width: 50%; margin: auto; border-radius: 100px;" data-aos="fade-down" data-aos-delay="100"
+            data-aos-duration="900">
+            <div class="container">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav" style="justify-content: space-around;">
+                    <ul class="navbar-nav" style=" justify-content: space-evenly !important;">
+                        <li class="nav-item"><a class="nav-link" href="home.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="menu.html">Menu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+                        <li class="nav-item"><button id="toggle-btn"> Dark Mode</button></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="menu-main">
+        <div class="menu-main-first">
+            <div class="group">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="search-icon">
+                    <g>
+                        <path
+                            d="M21.53 20.47l-3.66-3.66C19.195 15.24 20 13.214 20 11c0-4.97-4.03-9-9-9s-9 4.03-9 9 4.03 9 9 9c2.215 0 4.24-.804 5.808-2.13l3.66 3.66c.147.146.34.22.53.22s.385-.073.53-.22c.295-.293.295-.767.002-1.06zM3.5 11c0-4.135 3.365-7.5 7.5-7.5s7.5 3.365 7.5 7.5-3.365 7.5-7.5 7.5-7.5-3.365-7.5-7.5z">
+                        </path>
+                    </g>
+                </svg>
+                <input id="search-input" class="input" type="search" placeholder="Search..." name="searchbar" />
+            </div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Price Range</h4>
+                <div class="price-range-inputs">
+                    <input type="number" id="min-price" placeholder="Min" class="price-input">
+                    <span>-</span>
+                    <input type="number" id="max-price" placeholder="Max" class="price-input">
+                </div>
+                <div id="price-slider" class="slider"></div>
+            </div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Rating</h4>
+                <div class="rating-filter">
+                    <div class="rating-option">
+                        <input type="checkbox" id="rating-5" name="rating" value="5">
+                        <label for="rating-5">★★★★★</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="checkbox" id="rating-4" name="rating" value="4">
+                        <label for="rating-4">★★★★☆</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="checkbox" id="rating-3" name="rating" value="3">
+                        <label for="rating-3">★★★☆☆</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="checkbox" id="rating-2" name="rating" value="2">
+                        <label for="rating-2">★★☆☆☆</label>
+                    </div>
+                    <div class="rating-option">
+                        <input type="checkbox" id="rating-1" name="rating" value="1">
+                        <label for="rating-1">★☆☆☆☆</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h4 class="filter-title">Category</h4>
+                <div class="category-filter">
+                    <div class="category-option">
+                        <input type="checkbox" id="category-appetizers" name="category" value="salad">
+                        <label for="category-appetizers">Nuts, salad</label>
+                    </div>
+                    <div class="category-option">
+                        <input type="checkbox" id="category-main" name="category" value="main course">
+                        <label for="category-main">Main Courses</label>
+                    </div>
+                    <div class="category-option">
+                        <input type="checkbox" id="category-desserts" name="category" value="dessert">
+                        <label for="category-desserts">Desserts</label>
+                    </div>
+                    <div class="category-option">
+                        <input type="checkbox" id="category-drinks" name="category" value="drinks">
+                        <label for="category-drinks">Drinks</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-main-second" id="products-container"></div>
+
+        <div class="menu-main-third">
+            <div class="cart-header">
+                <h3>Your Cart</h3>
+                <span id="cart-count">0</span>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <div class="empty-cart-message">
+                    <p>Your cart is empty</p>
+                    <i class="fas fa-shopping-basket"></i>
+                </div>
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="window.location.href='cart.html'">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        function link() {
+            onclick.window.location.href = 'cart.html';
+        }
+    </script>
+
+    <script src=" script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const toggleBtn = document.getElementById('toggle-btn');
+
+        //localStorage
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            toggleBtn.textContent = 'Light Mode';
+        } else {
+            toggleBtn.textContent = 'Dark Mode';
+        }
+
+        // 2. ღილაკის დაჭერის ფუნქცია
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+
+            if (document.body.classList.contains('dark-mode')) {
+                toggleBtn.textContent = 'Light Mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                toggleBtn.textContent = 'Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+
+</html>

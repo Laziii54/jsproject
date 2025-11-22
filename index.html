@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Registration | Log in</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="9754c321cd6cdc740fca1821209a8e46.png">
+</head>
+
+<body>
+    <div class="container">
+        <div class="left-side"><img src="login.jpg" class="img"></div>
+        <div class="right-side">
+            <div class="toggle-buttons">
+                <button id="showRegister" class="active">Registration</button>
+                <button id="showLogin">Log in</button>
+            </div>
+
+
+            <form id="registerForm" class="active">
+                <h2>Registration</h2>
+                <input type="text" id="regUsername" placeholder="Name" />
+                <input type="email" id="regEmail" placeholder="email" />
+                <input type="password" id="regPassword" placeholder="password" />
+                <button type="submit">Registration</button>
+            </form>
+
+            <form id="loginForm">
+                <h2>Log in</h2>
+                <input type="email" id="loginEmail" placeholder="email" />
+                <input type="password" id="loginPassword" placeholder="password" />
+                <button type="submit">Log in</button>
+            </form>
+            <button id="toggle-btn"> Dark Mode</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            e.preventDefault(); // არ ჩატარდეს ფორმის ნაგულისხმევი გაგზავნა
+
+            // წამოიღე ინფუთები
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+
+            // შეცდომების span-ები
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+
+            // სუფთა ველი
+            nameError.textContent = '';
+            emailError.textContent = '';
+            passwordError.textContent = '';
+
+            let hasError = false;
+
+            // ვალიდაციები
+            if (username.length < 2) {
+                nameError.textContent = 'Enter a valid name';
+                hasError = true;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                emailError.textContent = 'Enter a valid email';
+                hasError = true;
+            }
+
+            if (password.length < 6) {
+                passwordError.textContent = 'Password must be at least 6 characters';
+                hasError = true;
+            }
+
+            if (!hasError) {
+                // წარმატება — შეგიძლია სეივში ან გადამისამართებაში ჩასვა
+                alert("რეგისტრაცია წარმატებით დასრულდა!");
+                window.location.href = "index.html";
+            }
+        });
+
+
+        const toggleBtn = document.getElementById('toggle-btn');
+
+        // 1. თუ localStorage-ში შენახულია 'dark', გავააქტიუროთ
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            toggleBtn.textContent = 'Light Mode';
+        } else {
+            toggleBtn.textContent = 'Dark Mode';
+        }
+
+        // 2. ღილაკის დაჭერის ფუნქცია
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+
+            if (document.body.classList.contains('dark-mode')) {
+                toggleBtn.textContent = 'Light Mode';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                toggleBtn.textContent = 'Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+
+</html>
